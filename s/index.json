@@ -24,6 +24,16 @@
   "pages": 1,
   "sha": "25f5c0598f09ce5d823293c55cd80e0e423386320f4699c5087af123c13dc37b"
  },
+ "angels-we-have-heard-on-high": {
+  "ccli": null,
+  "pages": 2,
+  "sha": "cde019c7abcaed7a61b0dff1030502581d84dded3a9c1b5ba4c462c4532872a8"
+ },
+ "as-the-deer": {
+  "ccli": 1431,
+  "pages": 1,
+  "sha": "3bd21be98ca93eeaba9e96b4f91a731be94ab6e500d91e7386bd8c13da5fc57c"
+ },
  "be-thou-my-vision": {
   "ccli": 7056332,
   "pages": 2,
@@ -174,6 +184,11 @@
   "pages": 1,
   "sha": "efa5e3e24c6191eec81d9f5b9acbf6e08f853cfc67796eb92b9c70f31dbbbed6"
  },
+ "o-come-all-ye-unfaithful": {
+  "ccli": null,
+  "pages": 4,
+  "sha": "b09f2900f9ce0649a63722fcd35834544da1b35bfc1ffd20491e0add767c2eaf"
+ },
  "o-great-god": {
   "ccli": 4804015,
   "pages": 2,
@@ -199,6 +214,16 @@
   "pages": 1,
   "sha": "883b2effa5faa6021c9678041171ff0419d1f9c60b6a262aa038b3a1a855a3bc"
  },
+ "shepherds-watch-witnesses": {
+  "ccli": null,
+  "pages": 2,
+  "sha": "515460197d13af0be208dd72053d249231207ba910b7abb84225a86f99a94753"
+ },
+ "the-first-noel": {
+  "ccli": 31047,
+  "pages": 1,
+  "sha": "de68196d78600ac5439ebdbbf75008d42e7683871d544ee67fa4915a7777a890"
+ },
  "the-power-of-the-cross": {
   "ccli": 4490766,
   "pages": 2,
@@ -213,6 +238,11 @@
   "ccli": 7145090,
   "pages": 2,
   "sha": "58990efadccbc52be5986ccaf9c7ecac614c1d2549f18f9b9bf29ed463de0eb6"
+ },
+ "what-child-is-this-greensleeves": {
+  "ccli": 30983,
+  "pages": 1,
+  "sha": "4c9fe33c83fedce6c167a233a7c5ed987a0de920f3d7707988b71298844f68e8"
  },
  "when-i-survey": {
   "ccli": 7273855,

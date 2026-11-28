@@ -57,6 +57,26 @@ window.PG = {
    "sheet": true
   },
   {
+   "id": "angels-we-have-heard-on-high",
+   "en": "Angels We Have Heard On High",
+   "zh": "",
+   "key": "D",
+   "ccli": null,
+   "pages": 2,
+   "lib": "en",
+   "sheet": true
+  },
+  {
+   "id": "as-the-deer",
+   "en": "As The Deer",
+   "zh": "",
+   "key": "D",
+   "ccli": 1431,
+   "pages": 1,
+   "lib": "en",
+   "sheet": true
+  },
+  {
    "id": "be-thou-my-vision",
    "en": "Be Thou My Vision",
    "zh": "成为我异象",
@@ -347,6 +367,16 @@ window.PG = {
    "sheet": true
   },
   {
+   "id": "o-come-all-ye-unfaithful",
+   "en": "O Come All Ye Unfaithful",
+   "zh": "",
+   "key": "D",
+   "ccli": null,
+   "pages": 4,
+   "lib": "en",
+   "sheet": true
+  },
+  {
    "id": "o-great-god",
    "en": "O Great God",
    "zh": "哦伟大至高神",
@@ -387,6 +417,26 @@ window.PG = {
    "sheet": true
   },
   {
+   "id": "shepherds-watch-witnesses",
+   "en": "Shepherds' Watch (Witnesses)",
+   "zh": "",
+   "key": "G",
+   "ccli": null,
+   "pages": 2,
+   "lib": "en",
+   "sheet": true
+  },
+  {
+   "id": "the-first-noel",
+   "en": "The First Noel",
+   "zh": "",
+   "key": "D",
+   "ccli": 31047,
+   "pages": 1,
+   "lib": "en",
+   "sheet": true
+  },
+  {
    "id": "the-power-of-the-cross",
    "en": "The Power of the Cross",
    "zh": "十字架的大能",
@@ -413,6 +463,16 @@ window.PG = {
    "key": "Bb",
    "ccli": 7145090,
    "pages": 2,
+   "lib": "en",
+   "sheet": true
+  },
+  {
+   "id": "what-child-is-this-greensleeves",
+   "en": "What Child Is This (Greensleeves)",
+   "zh": "",
+   "key": "Em",
+   "ccli": 30983,
+   "pages": 1,
    "lib": "en",
    "sheet": true
   },
@@ -615,15 +675,9 @@ window.PG = {
    "type": "Parallel · Advent 1",
    "passage": "Luke 7:1–30",
    "en": [
-    {
-     "en": "The First Noel",
-     "zh": ""
-    },
+    "the-first-noel",
     "a-thousand-hallelujahs",
-    {
-     "en": "O Come All Ye Unfaithful",
-     "zh": ""
-    }
+    "o-come-all-ye-unfaithful"
    ],
    "cn": []
   },
@@ -632,10 +686,7 @@ window.PG = {
    "type": "Combined · Communion · Advent 2",
    "passage": "Luke 7:31–50",
    "en": [
-    {
-     "en": "As the Deer",
-     "zh": "如鹿切慕溪水"
-    },
+    "as-the-deer",
     "we-are-one-in-the-father-s-love",
     "hark-the-herald-angels-sing-mendelssohn"
    ],
@@ -646,15 +697,9 @@ window.PG = {
    "type": "Combined · Baptism & Confirmation",
    "passage": "Luke 8:1–21",
    "en": [
-    {
-     "en": "Angels We Have Heard on High",
-     "zh": ""
-    },
+    "angels-we-have-heard-on-high",
     "jesus-strong-and-kind",
-    {
-     "en": "O Come All Ye Unfaithful",
-     "zh": ""
-    }
+    "o-come-all-ye-unfaithful"
    ],
    "cn": []
   },
@@ -663,15 +708,9 @@ window.PG = {
    "type": "Parallel · Advent 4",
    "passage": "TBC",
    "en": [
-    {
-     "en": "What Child Is This",
-     "zh": ""
-    },
+    "what-child-is-this-greensleeves",
     "o-come-all-ye-faithful-adeste-fideles",
-    {
-     "en": "Shepherd's Watch",
-     "zh": ""
-    }
+    "shepherds-watch-witnesses"
    ],
    "cn": []
   },
@@ -680,10 +719,7 @@ window.PG = {
    "type": "Combined · Christmas Day",
    "passage": "Luke 2:21–35",
    "en": [
-    {
-     "en": "O Come All Ye Unfaithful",
-     "zh": ""
-    },
+    "o-come-all-ye-unfaithful",
     "immanuel",
     "joy-to-the-world-antioch"
    ],
@@ -695,14 +731,8 @@ window.PG = {
    "passage": "Luke 2:36–52",
    "en": [
     "joy-to-the-world-antioch",
-    {
-     "en": "The First Noel",
-     "zh": ""
-    },
-    {
-     "en": "Angels We Have Heard on High",
-     "zh": ""
-    }
+    "the-first-noel",
+    "angels-we-have-heard-on-high"
    ],
    "cn": []
   },
@@ -1134,5 +1164,5 @@ window.PG = {
    "note": ""
   }
  ],
- "updated": "2026-11-18"
+ "updated": "2026-11-27"
 };
