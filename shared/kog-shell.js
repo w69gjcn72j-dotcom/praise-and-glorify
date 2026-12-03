@@ -68,6 +68,7 @@
       { id: "g7", color: "#1a6b7a", url: GH + "G7KanBan/", lock: true,
         name: ["G7", "G7", "G7"], team: null,
         apps: [
+          { id: "vision", name: ["Vision & Goals", "愿景与目标", "願景與目標"], url: GH + "G7KanBan/vision.html" },
           { id: "kanban", name: ["Kanban Board", "G7 看板", "G7 看板"], url: GH + "G7KanBan/" },
           { id: "cycle", name: ["The KOGCycle", "KOG 循环", "KOG 循環"], url: GH + "G7KanBan/cycle.html" },
           { id: "diary", name: ["Term Diary", "学期日程", "學期日程"], url: GH + "G7KanBan/calendar.html" },
