@@ -231,8 +231,8 @@ footer .small{font-size:11px;color:var(--faint);max-width:60ch;letter-spacing:.0
 /* ===== Song sets by Sunday — from the 2026 3rd Quarter Roster. Tim adds each new quarter and fills TBC weeks. ===== */
 const PG = window.PG || {SONGS:[],SCHEDULE:[],NOSHEET:[],CRYPTO:{}};
 const SCHEDULE = PG.SCHEDULE;
-const TYPE_ZH = { "Parallel":"平行崇拜", "Combined":"联合崇拜", "Father's Day":"父亲节", "Communion":"圣餐", "Mid-Autumn Festival":"中秋节", "157th Anniversary":"157周年堂庆", "King of the Universe":"基督普世君王日" };
-const BOOK_ZH = { "Revelation":"启示录","Matthew":"马太福音","Galatians":"加拉太书","Luke":"路加福音","John":"约翰福音" };
+const TYPE_ZH = { "Parallel":"平行崇拜", "Combined":"联合崇拜", "Father's Day":"父亲节", "Communion":"圣餐", "Mid-Autumn Festival":"中秋节", "157th Anniversary":"157周年堂庆", "King of the Universe":"基督普世君王日", "Concert":"音乐会", "Christmas Carols":"圣诞颂歌" };
+const BOOK_ZH = { "Revelation":"启示录","Matthew":"马太福音","Galatians":"加拉太书","Luke":"路加福音","Isaiah":"以赛亚书","John":"约翰福音" };
 function sydneyToday(){ try{ return new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney"}).format(new Date()); }catch(e){ return new Date().toISOString().slice(0,10); } }
 const TODAY = sydneyToday();
 const WEEK = SCHEDULE.find(w => w.d >= TODAY) || SCHEDULE[SCHEDULE.length-1] || {d:TODAY,type:"",passage:"",en:[],cn:[]};
@@ -275,7 +275,7 @@ function showLock(){ const on = !!KEY; $("lock").hidden = on; $("unlocked").hidd
 /* Who is playing, and the team's notes, are for the team only. They are kept encrypted beside the
    lead sheets (s/_team.bin) and read once the password has unlocked this device. */
 let TEAM = {};
-const team = w => TEAM[w.d] || {};
+const team = w => TEAM[w.k || w.d] || {};
 async function loadTeam(){
   TEAM = {};
   if (KEY) {
@@ -327,12 +327,12 @@ function setList(list){
   return `<ol class="set">${list.map((x,i)=>{ const s = resolve(x); return s ? `<li><span class="n">${i+1}</span>${songButton(s)}</li>` : ""; }).join("")}</ol>`;
 }
 function renderWeek(){
-  const w = WEEK, combined = /^Combined/.test(w.type);
+  const w = WEEK, combined = /^(Combined|Concert)/.test(w.type), concert = /^Concert/.test(w.type);
   $("week-date").textContent = fmtDay(w.d);
   const typ = lang==="zh" ? zhType(w.type) : w.type;
   const pas = lang==="zh" ? zhPassage(w.passage) : w.passage;
-  $("week-meta").innerHTML = (team(w).notes?`<span class="label">${esc(team(w).notes)}</span>`:"") + `<span class="label gold">${esc(typ)}</span><span class="label">${T[lang].passage} <b class="${lang==="zh"?"zh":""}">${esc(pas)}</b></span>`;
-  const cards = [{ h: combined ? (lang==="zh"?"联合崇拜 · 英文音乐团队":"Combined service · English music team") : (lang==="zh"?"9:15 英文堂":"9:15am English"), m:team(w).en, list:w.en }];
+  $("week-meta").innerHTML = (team(w).notes?`<span class="label">${esc(team(w).notes)}</span>`:"") + `<span class="label gold">${esc(typ)}</span>${pas?`<span class="label">${T[lang].passage} <b class="${lang==="zh"?"zh":""}">${esc(pas)}</b></span>`:""}`;
+  const cards = [{ h: concert ? (lang==="zh"?"晚上6:00 圣诞颂歌音乐会":"6:00pm Christmas Carols Concert") : combined ? (lang==="zh"?"联合崇拜 · 英文音乐团队":"Combined service · English music team") : (lang==="zh"?"9:15 英文堂":"9:15am English"), m:team(w).en, list:w.en }];
   if (!combined) cards.push({ h: lang==="zh"?"9:00 中文堂":"9:00am Chinese", m:team(w).cn, list:w.cn });
   $("services").innerHTML = cards.map(c=>`<div class="svc"><h3>${esc(c.h)}</h3>${c.m?`<p class="who"><span>${lang==="zh"?"乐手":"Musicians"}</span> ${esc(c.m)}</p>`:""}${setList(c.list)}</div>`).join("");
   $("quarter").innerHTML = SCHEDULE.filter(x => x.d >= TODAY && x !== WEEK).map(x => {

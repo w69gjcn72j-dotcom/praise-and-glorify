@@ -162,7 +162,7 @@ def main():
             return {"en": o["en"], "zh": o["zh"]}
         return {"en": "", "zh": t} if cjk(t) else {"en": t, "zh": ""}
 
-    schedule, team = [], {}
+    schedule, team, seen_dates = [], {}, {}
     for r in sun_ws.iter_rows(min_row=2, values_only=True):
         if not r or not r[0]:
             continue
@@ -175,10 +175,15 @@ def main():
             except ValueError:
                 skipped.append(f"Sundays row with date '{r[0]}' (type the date as 4/10/2026)")
                 continue
+        # A second gathering on the same date (e.g. an evening concert) gets its own key "k" so its team is kept apart.
+        iso = d.isoformat()
+        seen_dates[iso] = seen_dates.get(iso, 0) + 1
+        key = iso if seen_dates[iso] == 1 else iso + "-" + chr(96 + seen_dates[iso])
         schedule.append({
+            **({"k": key} if key != iso else {}),
             "d": d.isoformat(), "type": (r[1] or "").strip() if r[1] else "",
             "passage": (r[2] or "").strip() if r[2] else "",
-            "en": [resolve(x) for x in r[4:8] if x and str(x).strip()],
+            "en": [resolve(x) for x in (list(r[4:8]) + list(r[14:18])) if x and str(x).strip()],
             "cn": [resolve(x) for x in r[9:13] if x and str(x).strip()],
         })
         # Musicians and notes name people, so they never go in data.js (which anyone can read).
@@ -187,7 +192,7 @@ def main():
                "cn": (r[8] or "").strip() if r[8] else "",
                "notes": (r[13] or "").strip() if len(r) > 13 and r[13] else ""}
         if any(who.values()):
-            team[d.isoformat()] = who
+            team[key] = who
     schedule.sort(key=lambda w: w["d"])
     open(os.path.join(OUT, "_team.bin"), "wb").write(enc(json.dumps(team, ensure_ascii=False).encode("utf-8")))
 

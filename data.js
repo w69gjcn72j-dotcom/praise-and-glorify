@@ -715,6 +715,26 @@ window.PG = {
    "cn": []
   },
   {
+   "k": "2026-12-20-b",
+   "d": "2026-12-20",
+   "type": "Concert · Christmas Carols",
+   "passage": "Isaiah 9:2–7 / Luke 2:10–12 (TBC)",
+   "en": [
+    "o-come-all-ye-faithful-adeste-fideles",
+    "hark-the-herald-angels-sing-mendelssohn",
+    "o-come-all-ye-unfaithful",
+    "what-child-is-this-greensleeves",
+    "shepherds-watch-witnesses",
+    "immanuel",
+    {
+     "en": "Silent Night",
+     "zh": "平安夜"
+    },
+    "joy-to-the-world-antioch"
+   ],
+   "cn": []
+  },
+  {
    "d": "2026-12-25",
    "type": "Combined · Christmas Day",
    "passage": "Luke 2:21–35",
@@ -1162,7 +1182,15 @@ window.PG = {
    "lib": "zh",
    "sheet": false,
    "note": ""
+  },
+  {
+   "id": null,
+   "en": "Silent Night",
+   "zh": "平安夜",
+   "lib": "en",
+   "sheet": false,
+   "note": "Public domain; no lead sheet yet (Christmas Carols concert)"
   }
  ],
- "updated": "2026-12-02"
+ "updated": "2026-12-03"
 };
