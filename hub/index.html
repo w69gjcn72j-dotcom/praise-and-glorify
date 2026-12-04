@@ -170,6 +170,7 @@
     "young-adults":  { d: ["Bible studies for young adults. 7 of 18 have Chinese so far.", "为青年成人预备的查经。18 篇中已有 7 篇中文。"], c: [1, 0.5, 1] },
     "nursing-home":  { d: ["Short Bible talks for nursing home and aged-care services, in large type.", "为安老院和护理院崇拜预备的简短讲道，大字体。"], c: [1, 1, 1] },
     "seven-stars":   { d: ["Seven teachings of the Bible, all pointing to Jesus.", "圣经的七个教导，都指向耶稣。"], c: [1, 1, 1] },
+    "vision":        { d: ["The goals the G7 teams are working towards.", "G7 各团队努力的目标。"], c: [1, null, null] },
     "kanban":        { d: ["The G7 teams' actions and follow-up.", "G7 各团队的行动与跟进。"], c: [1, 1, 1] },
     "cycle":         { d: ["The cycle of G7 projects through the year.", "G7 项目的全年循环。"], c: [1, 1, 1] },
     "diary":         { d: ["What is on this term, week by week.", "本学期每周的安排。"], c: [1, 1, 1] },
@@ -217,7 +218,9 @@
            (g.team ? '<span class="team">' + esc(K.pick(g.team)) + "</span>" : "") +
            '<span class="note">' + esc(K.pick(NOTE[g.id][0], NOTE[g.id][1])) + (g.lock ? " · " + esc(K.pick(K.menu.words.leaders)) : "") + '</span></div><ul class="apps">';
       g.apps.forEach(function (a) {
-        var x = APP[a.id]; all.push(x.c);
+        var x = APP[a.id];
+        if (!x) { if (window.console) console.warn("Hub: no APP entry for menu item " + a.id); return; }
+        all.push(x.c);
         var href = x.live ? x.live : K.url(zh && a.zh ? a.zh : a.url);
         h += row(K.pick(a.name), K.pick(x.d[0], x.d[1]), href, x.c);
       });
